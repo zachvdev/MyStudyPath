@@ -1,0 +1,39 @@
+/* The step's eyebrow line carries the Hyper Focus switch. */
+.stagetop{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:30px}
+.stagetop.end{justify-content:flex-end;margin-bottom:-12px}
+.stagetop .eyebrow{min-width:0}
+.hyper-btn{flex:none}
+.hyper-btn svg,.hyper-exit svg{width:16px;height:16px}
+
+/* Hyper Focus: only the current step, centred. Everything else steps away. */
+body.hyper{--hyper-top:84px}
+body.hyper .side-nav,body.hyper .nav-scrim,body.hyper .topbar2,body.hyper .mtabs,
+body.hyper .ws-h,body.hyper .ws-study>.banner,body.hyper .rail,body.hyper .side,body.hyper .cover-narrow,
+body.hyper .chatbubble,body.hyper .chatwin,
+body.hyper .stagehead .why,body.hyper .stagehead .prenote,
+body.hyper .fl-concepts,body.hyper .stagetop .hyper-btn,body.hyper .stagetop.end,
+body.hyper #toast.info{display:none!important}  /* news can wait; a toast with Undo still shows */
+body.hyper .app{grid-template-columns:minmax(0,1fr)}
+body.hyper .main2{max-width:none;padding-top:var(--hyper-top);padding-bottom:48px}
+body.hyper .layout{grid-template-columns:minmax(0,760px);justify-content:center}
+body.hyper .stagetop{min-height:0}
+
+/* Progress alone in one corner, the way back out in the other. */
+.hyperbar{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px clamp(16px,2.6vw,36px);pointer-events:none}
+.hyperbar>*{pointer-events:auto}
+.hyperbar .ring-in{font-size:12.5px}
+
+@media (min-width:1000px){
+  body.hyper .ws-study{height:calc(100vh - var(--hyper-top))}
+}
+/* Smaller screens scroll the whole page, so the bar gets a backdrop to sit on. */
+@media (max-width:999px){
+  body.hyper{--hyper-top:76px}
+  .hyperbar{padding:10px 16px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  body.hyper .main2{padding-left:16px;padding-right:16px}
+}
+
+/* A gentle arrival, skipped for anyone who asks for less motion. */
+body.hyper .layout>.panel{animation:hyper-in .28s ease-out}
+@keyframes hyper-in{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){body.hyper .layout>.panel{animation:none}}

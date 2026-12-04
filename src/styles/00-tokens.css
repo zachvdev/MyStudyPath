@@ -1,0 +1,81 @@
+/* MyStudyPath design tokens.
+   VOICE: quiet, warm and focused, like a good desk lamp: calm grays, one soft clay accent, nothing shouts.
+   IDEA: the study path as a route; stops, a line you follow, small marks of progress.
+   PICTURE: the route itself (today's route, each path's line of sections).
+   COLOUR: warm paper and charcoal grays; clay for actions and progress only; course colours from a
+   fixed, colour-blind-checked order at low chroma; sage, slate and ochre for mastery levels.
+   TYPE: Newsreader (light serif) for titles and anything you read to learn; Geist for the interface,
+   mostly regular and medium.
+   LAYOUT: a quiet sidebar, a 12-column board of cards, the study view as three calm panes.
+   THEMES: <html data-theme="elegant|electric" data-mode="light|dark"> (core/look.ts sets both;
+   index.html sets them before first paint). Electric dark is the default; both themes draw a
+   faint drafting grid behind the page (--gridline). Electric is near-black,
+   mint and a geometric sans (Outfit for titles, Figtree for text), with its own overrides in
+   95-electric.css. Each theme picks its own steps for light and dark, all from fixed orders. */
+:root{
+  color-scheme:light;
+  --bg:#f6f5f1; --surface:#fdfcfa; --raised:#f1f0eb; --ink:#2d2c29; --ink-2:#4a4844; --muted:#7c7972; --faint:#a8a49b; --line:#e7e4dc; --line2:#d8d4ca;
+  --accent:#c4643f; --accent-soft:#f6e8e1; --accent-ink:#a5502f; --on-accent:#ffffff;
+  --hl:#e9c46a; --hl-soft:#f8f1df;
+  --good:#4b8551; --good-soft:#e7f0e4; --warn:#a97a26; --warn-soft:#f6eedc; --bad:#b9533f; --bad-soft:#f7e6e0;
+  --lv-solid:#4b8551; --lv-learning:#5878a6; --lv-shaky:#c0913a; --lv-new:#d6d2c8;
+  --side:#efeee9; --side-2:#e7e5df; --side-ink:#2d2c29; --side-mute:#76736c; --side-line:#e0ddd5; --side-on:#fdfcfa;
+  --c0:#cb704c; --c1:#179a8e; --c2:#c49b3d; --c3:#bb6690; --c4:#417f45; --c5:#7163b2; --c6:#bf534e; --c7:#3d78b2; --c-none:#a39f96;
+  --grid:#eeece6; --axis:#d6d2c8; --gridline:rgba(45,44,41,.04);
+  --display:"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --body:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --read:"Newsreader","Iowan Old Style",Georgia,serif;
+  --radius:16px; --r-s:10px;
+  --shadow:0 1px 2px rgba(45,44,41,.04);
+  --shadow-pop:0 16px 40px -14px rgba(45,44,41,.22),0 2px 6px rgba(45,44,41,.06);
+  --say:color-mix(in srgb,var(--accent) 16%,transparent);
+  --side-w:248px;
+}
+:root[data-mode="dark"]{
+  color-scheme:dark;
+  --bg:#1f1e1d; --surface:#262624; --raised:#2d2c2a; --ink:#ebe9e4; --ink-2:#cfccc5; --muted:#a3a098; --faint:#77746d; --line:#33322f; --line2:#42413d;
+  --accent:#d97757; --accent-soft:#3b2b24; --accent-ink:#eba085; --on-accent:#ffffff;
+  --hl:#e2bd68; --hl-soft:#36301f;
+  --good:#86b48a; --good-soft:#263127; --warn:#d6ab5c; --warn-soft:#352d1e; --bad:#e08470; --bad-soft:#3a2723;
+  --lv-solid:#7bab80; --lv-learning:#7f9dcb; --lv-shaky:#cfa456; --lv-new:#4a4844;
+  --side:#1a1918; --side-2:#232220; --side-ink:#ebe9e4; --side-mute:#9a978f; --side-line:#2c2b29; --side-on:#2d2c2a;
+  --c0:#d67e5b; --c1:#2fa094; --c2:#bb9643; --c3:#c8729c; --c4:#4a884d; --c5:#8074bd; --c6:#b84d49; --c7:#437eb9; --c-none:#6f6c66;
+  --grid:#2e2d2b; --axis:#44423e; --gridline:rgba(235,233,228,.03);
+  --shadow:none;
+  --shadow-pop:0 18px 44px -12px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.04);
+}
+
+/* Electric: near-black and mint, crisp geometric type. Course colours keep Elegant's hue order
+   (a course stays orange, teal, ochre...) at Electric's brighter steps; both sets pass the
+   dataviz validator against their own surfaces. */
+:root[data-theme="electric"]{
+  color-scheme:light;
+  --bg:#f3f6f5; --surface:#ffffff; --raised:#edf2f0; --ink:#0d1311; --ink-2:#2c3633; --muted:#5f6b66; --faint:#97a29d; --line:#e1e7e4; --line2:#cfd8d4;
+  --accent:#10a573; --accent-soft:#dcf5ea; --accent-ink:#047a52; --on-accent:#04140d;
+  --hl:#f2b72e; --hl-soft:#fdf3d8;
+  --good:#10a573; --good-soft:#dcf5ea; --warn:#b7791f; --warn-soft:#fbf1dc; --bad:#d9531e; --bad-soft:#fde8df;
+  --lv-solid:#10a573; --lv-learning:#3b82f6; --lv-shaky:#e3a02b; --lv-new:#d5ddd9;
+  --side:#fbfcfc; --side-2:#f1f5f3; --side-ink:#0d1311; --side-mute:#5f6b66; --side-line:#e3e9e6; --side-on:#edf2f0;
+  --c0:#e0612f; --c1:#0e9aaa; --c2:#c48a14; --c3:#cf4f8c; --c4:#2f9a45; --c5:#7462e0; --c6:#d23f3a; --c7:#2f74d8; --c-none:#97a29d;
+  --grid:#e9eeec; --axis:#cfd8d4; --gridline:rgba(13,19,17,.035);
+  --display:"Outfit","Avenir Next",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --read:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --radius:14px; --r-s:10px;
+  --shadow:0 1px 2px rgba(13,19,17,.04);
+  --shadow-pop:0 18px 40px -14px rgba(13,19,17,.22),0 2px 6px rgba(13,19,17,.06);
+  --say:color-mix(in srgb,var(--accent) 14%,transparent);
+}
+:root[data-theme="electric"][data-mode="dark"]{
+  color-scheme:dark;
+  --bg:#0b0d0d; --surface:#111413; --raised:#171b1a; --ink:#eef3f1; --ink-2:#c6cfcb; --muted:#8a9590; --faint:#5d6763; --line:#1e2423; --line2:#2a3230;
+  --accent:#34d399; --accent-soft:#0f2a20; --accent-ink:#5ee6b2; --on-accent:#04140d;
+  --hl:#f5c451; --hl-soft:#2c2614;
+  --good:#34d399; --good-soft:#0f2a20; --warn:#f2b33d; --warn-soft:#2c2414; --bad:#f2683c; --bad-soft:#2e1a13;
+  --lv-solid:#34d399; --lv-learning:#60a5fa; --lv-shaky:#f2b33d; --lv-new:#2a3230;
+  --side:#080a0a; --side-2:#111413; --side-ink:#eef3f1; --side-mute:#86918c; --side-line:#1a201e; --side-on:#151a18;
+  --c0:#e66932; --c1:#00a7b5; --c2:#cf8e1b; --c3:#df6aa6; --c4:#48ac51; --c5:#8479ee; --c6:#e1514e; --c7:#408dea; --c-none:#5d6763;
+  --grid:#1a1f1e; --axis:#2a3230; --gridline:rgba(255,255,255,.028);
+  --shadow:none;
+  --shadow-pop:0 20px 48px -12px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.05);
+}

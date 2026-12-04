@@ -1,0 +1,48 @@
+/* Electric theme: the component-level differences from Elegant. Colours and fonts come from the
+   tokens; this file only changes shape and voice: uppercase tracked labels, mint section
+   headings, a filled mint selection, firmer weights.
+   Every rule is scoped to [data-theme="electric"] so Elegant is untouched. */
+[data-theme="electric"] b,[data-theme="electric"] strong{font-weight:600}
+
+/* Titles: geometric sans, medium, tight. */
+[data-theme="electric"] .h1,[data-theme="electric"] .title{font-weight:500;letter-spacing:-.02em}
+[data-theme="electric"] .title.xl{font-weight:400}
+[data-theme="electric"] .h2,[data-theme="electric"] .stagename,[data-theme="electric"] .qtext,[data-theme="electric"] .prompt,
+[data-theme="electric"] .ws-title,[data-theme="electric"] .drawer-h h2,[data-theme="electric"] .modal-h h2,[data-theme="electric"] .pcard-name,
+[data-theme="electric"] .verdict h2{font-weight:500;letter-spacing:-.015em}
+[data-theme="electric"] .stat-v{font-weight:400;letter-spacing:-.02em}
+[data-theme="electric"] .linkviz .q,[data-theme="electric"] .hn{font-weight:400}
+
+/* Section headings: mint capitals, like a spec sheet. */
+[data-theme="electric"] .sec-h h2{font-size:17px;font-weight:500;text-transform:uppercase;letter-spacing:.04em;color:var(--accent-ink)}
+
+/* Card titles, eyebrows and small labels: tracked capitals. */
+[data-theme="electric"] .card2-t h2{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);line-height:1.5;padding-top:1px}
+[data-theme="electric"] .card2-sub{font-size:13px}
+[data-theme="electric"] .card2-ic{color:var(--accent-ink)}
+[data-theme="electric"] .eyebrow,[data-theme="electric"] .tag,[data-theme="electric"] .stat-l,[data-theme="electric"] .tbl th,
+[data-theme="electric"] .field-l,[data-theme="electric"] .sn-h,[data-theme="electric"] .mm-show-l{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.09em}
+[data-theme="electric"] .stagehead .eyebrow{font-size:11.5px}
+[data-theme="electric"] .eyebrow2{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.09em}
+
+/* Controls: firmer text, a filled mint selection, outlined mint chips. */
+[data-theme="electric"] .btn{font-weight:600}
+[data-theme="electric"] .btn.good{--on-good:var(--on-accent)}
+[data-theme="electric"] .seg button{font-weight:500}
+[data-theme="electric"] .mm-show-track button{font-weight:500}
+[data-theme="electric"] .mm-show-track button.in{font-weight:600}
+[data-theme="electric"] .seg button.on{background:var(--accent);color:var(--on-accent);box-shadow:none;font-weight:600}
+[data-theme="electric"] .chip{font-weight:500}
+[data-theme="electric"] .chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+[data-theme="electric"] .tabs2 button.on,[data-theme="electric"] .mm-tab.on{color:var(--accent-ink)}
+[data-theme="electric"] .lv{font-weight:500}
+
+/* Sidebar: a mint rail on the current page. */
+[data-theme="electric"] .sn-item.on{box-shadow:inset 2px 0 0 var(--accent),0 0 0 1px var(--side-line)}
+[data-theme="electric"] .sn-brand{font-weight:600;font-size:19px;letter-spacing:-.025em}
+[data-theme="electric"] .sn-new{font-weight:600}
+
+/* Dark: a little glow on the things that are lit. */
+[data-theme="electric"][data-mode="dark"] .btn.primary,[data-theme="electric"][data-mode="dark"] .sn-new{box-shadow:0 6px 22px -10px color-mix(in srgb,var(--accent) 70%,transparent)}
+[data-theme="electric"][data-mode="dark"] .card2{border-color:var(--line)}
+[data-theme="electric"][data-mode="dark"] .chip.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 10%,transparent)}

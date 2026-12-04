@@ -1,0 +1,21 @@
+{
+  "name": "mystudypath",
+  "version": "3.0.0",
+  "private": true,
+  "description": "MyStudyPath 3: a complete study workspace with an adaptive AI tutor, built as a single-page Claude artifact.",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:dev": "node build.mjs --dev",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "jszip": "3.10.1",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "typescript": "6.0.3"
+  },
+  "license": "PolyForm-Noncommercial-1.0.0"
+}
